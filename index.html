@@ -66,7 +66,7 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;height:6
 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .card .vid{aspect-ratio:9/16;border-radius:18px}
-.card .thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.card .thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none!important}
 .card .play{inset-inline-end:14px;top:14px;width:38px;height:38px}
 .card .play svg{width:11px;height:11px}
 .meta{position:absolute;z-index:2;left:18px;right:18px;bottom:18px}
@@ -198,7 +198,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 
 $('#grid').innerHTML=SITE.projects.map((p,i)=>{const id=p.video?youtubeVideoId(p.video):null;return `<div class="card fade" style="transition-delay:${(i%4)*80}ms"><button class="vid" data-open="${i}" aria-label="تشغيل الفيديو ${i+1}"><div class="thumb" style="background:${bg(p)}">${id?`<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" style="width:100%;height:100%;object-fit:cover"><iframe data-preview="${id}" title="معاينة فيديو صامتة" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>`:''}</div>${play}</button></div>`}).join('');
 let shortsVisible=false,modalPlaying=false;
-function syncShortsPreviews(){document.querySelectorAll('[data-preview]').forEach(frame=>{const id=frame.dataset.preview;const src=`https://www.youtube.com/embed/${id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${id}&playsinline=1&rel=0`;if(shortsVisible&&!modalPlaying){if(frame.src!==src)frame.src=src}else if(frame.src!=='about:blank')frame.src='about:blank'})}
+function syncShortsPreviews(){document.querySelectorAll('[data-preview]').forEach(frame=>{const id=frame.dataset.preview;const src=`https://www.youtube.com/embed/${id}?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&modestbranding=1&iv_load_policy=3&autohide=1&loop=1&playlist=${id}&playsinline=1&rel=0`;if(shortsVisible&&!modalPlaying){if(frame.src!==src)frame.src=src}else if(frame.src!=='about:blank')frame.src='about:blank'})}
 const shortsObserver=new IntersectionObserver(entries=>{shortsVisible=entries.some(entry=>entry.isIntersecting);syncShortsPreviews()},{threshold:.12});
 shortsObserver.observe($('#work'));
 const L=[[-1.95,-8,150],[-1,-4,75],[0,0,0],[1,4,75],[1.95,8,150]];
