@@ -51,15 +51,16 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;height:6
 .play{position:absolute;z-index:2;width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.35);backdrop-filter:blur(8px);display:grid;place-items:center;transition:transform .4s,background .4s}
 .play svg{width:18px;height:18px;margin-left:3px;fill:#fff}
 .vid:hover .play{transform:scale(1.1);background:rgba(255,255,255,.18)}
-.showcase{position:relative;max-width:1100px;margin:80px auto 0;border:1px solid var(--line);border-radius:28px;background:radial-gradient(ellipse at 50% 0,#17171a,#060607 72%);overflow:hidden;height:clamp(400px,58vw,640px)}
+.showcase{position:relative;max-width:1100px;margin:80px auto 0;border:1px solid var(--line);border-radius:28px;background:radial-gradient(ellipse at 50% 0,#17171a,#060607 72%);overflow:hidden;height:min(78vw,760px);min-height:520px}
 .follow{display:flex;gap:12px;justify-content:center;align-items:center;padding-top:26px;font-size:15px}
 .follow svg{width:18px;height:18px;display:block;color:var(--mute)}
 .follow a:hover svg{color:var(--ink)}
 .fan{position:absolute;inset:0}
-.vid.fc{--w:clamp(104px,25vw,280px);aspect-ratio:9/16;position:absolute;left:50%;top:calc(88px + var(--t));width:var(--w);margin-left:calc(var(--w)/-2);border-radius:20px;translate:0 0;transform:translateX(calc(var(--x)*var(--w)*1.02)) rotate(var(--r));transition:translate .5s cubic-bezier(.2,.8,.2,1)}
+.vid.fc{--w:clamp(210px,32vw,420px);aspect-ratio:9/16;position:absolute;left:50%;top:50%;width:var(--w);margin-left:calc(var(--w)/-2);margin-top:calc(var(--w)*-8/16);border-radius:20px;translate:0 0;transform:translateX(calc(var(--x)*var(--w)*.72)) rotate(var(--r));transition:translate .5s cubic-bezier(.2,.8,.2,1)}
 .vid.fc:hover{translate:0 -14px}
 .vid.fc .play{left:50%;top:50%;margin:-22px 0 0 -22px;width:44px;height:44px}
 .vid.fc .play svg{width:13px;height:13px}
+@media(max-width:560px){.showcase{height:560px;min-height:0}.vid.fc{--w:clamp(205px,58vw,290px);transform:translateX(calc(var(--x)*var(--w)*.78)) rotate(var(--r))}}
 /* work */
 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -172,7 +173,7 @@ const SITE = {
   showcase: [  // the 5 fanned cards in the hero (the middle one is the main card)
     { title: "مقطع 1", category: "Shorts", thumb: "", video: "", hue: 250 },
     { title: "مقطع 2", category: "Shorts", thumb: "", video: "", hue: 215 },
-    { title: "مقطع 3", category: "Shorts", thumb: "", video: "https://youtu.be/ATSd-_BbyFg?si=OQXxJTBzK8fb6PNQ", hue: 20 },
+    { title: "مقطع 3", category: "Shorts", thumb: "images/video-1-poster.jpeg", video: "https://youtu.be/ATSd-_BbyFg?si=OQXxJTBzK8fb6PNQ", hue: 20 },
     { title: "مقطع 4", category: "Shorts", thumb: "", video: "", hue: 170 },
     { title: "مقطع 5", category: "Shorts", thumb: "", video: "", hue: 320 }
   ],
