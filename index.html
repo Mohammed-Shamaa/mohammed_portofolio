@@ -66,6 +66,7 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;height:6
 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .card .vid{aspect-ratio:9/16;border-radius:18px}
+.card .thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
 .card .play{inset-inline-end:14px;top:14px;width:38px;height:38px}
 .card .play svg{width:11px;height:11px}
 .meta{position:absolute;z-index:2;left:18px;right:18px;bottom:18px}
@@ -179,14 +180,14 @@ const SITE = {
     { title: "مقطع 5", category: "Shorts", thumb: "images/video-3-poster.jpeg", video: "https://youtu.be/vizr_JzyKAc?si=KakDSHLd1bcHmnII", hue: 320 }
   ],
   projects: [
-    { title: "المشروع الأول", category: "مونتاج ريلز",     thumb: "", video: "", hue: 260 },
-    { title: "المشروع الثاني", category: "فيديو ترويجي", thumb: "", video: "", hue: 200 },
-    { title: "المشروع الثالث", category: "سوشيال ميديا",      thumb: "", video: "", hue: 340 },
-    { title: "المشروع الرابع", category: "مونتاج ريلز",     thumb: "", video: "", hue: 30  },
-    { title: "المشروع الخامس", category: "سوشيال ميديا",      thumb: "", video: "", hue: 150 },
-    { title: "المشروع السادس", category: "فيديو ترويجي", thumb: "", video: "", hue: 290 },
-    { title: "المشروع السابع", category: "مونتاج ريلز", thumb: "", video: "", hue: 180 },
-    { title: "المشروع الثامن", category: "سوشيال ميديا", thumb: "", video: "", hue: 10 }
+    { title: "Short 1", category: "", thumb: "", video: "https://youtube.com/shorts/C6bV7ZPFOsU?feature=share", hue: 260 },
+    { title: "Short 2", category: "", thumb: "", video: "https://youtu.be/MJVONpM4s6s?si=oEqKwO7BslHkU1X3", hue: 200 },
+    { title: "Short 3", category: "", thumb: "", video: "https://youtu.be/KRYHPhGJWuQ?si=14Wba7QQH-96iffX", hue: 340 },
+    { title: "Short 4", category: "", thumb: "", video: "https://youtube.com/shorts/Lz_SAfFTWvY?feature=share", hue: 30  },
+    { title: "Short 5", category: "", thumb: "", video: "https://youtube.com/shorts/rvLnwRzKHKM?feature=share", hue: 150 },
+    { title: "Short 6", category: "", thumb: "", video: "", hue: 290 },
+    { title: "Short 7", category: "", thumb: "", video: "", hue: 180 },
+    { title: "Short 8", category: "", thumb: "", video: "", hue: 10  }
   ],
 };
 /* ================================================ */
@@ -195,7 +196,11 @@ const bg=p=>{const t=p.thumb?`url("${p.thumb}") center/cover`:`radial-gradient(c
 const play='<span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-$('#grid').innerHTML=SITE.projects.map((p,i)=>`<div class="card fade" style="transition-delay:${(i%4)*80}ms"><button class="vid" data-open="${i}" aria-label="تشغيل ${esc(p.title)}"><div class="thumb" style="background:${bg(p)}"></div>${play}<div class="meta"><b>${esc(p.title)}</b><span>${esc(p.category)}</span></div></button></div>`).join('');
+$('#grid').innerHTML=SITE.projects.map((p,i)=>{const id=p.video?youtubeVideoId(p.video):null;return `<div class="card fade" style="transition-delay:${(i%4)*80}ms"><button class="vid" data-open="${i}" aria-label="تشغيل الفيديو ${i+1}"><div class="thumb" style="background:${bg(p)}">${id?`<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" style="width:100%;height:100%;object-fit:cover"><iframe data-preview="${id}" title="معاينة فيديو صامتة" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>`:''}</div>${play}</button></div>`}).join('');
+let shortsVisible=false,modalPlaying=false;
+function syncShortsPreviews(){document.querySelectorAll('[data-preview]').forEach(frame=>{const id=frame.dataset.preview;const src=`https://www.youtube.com/embed/${id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${id}&playsinline=1&rel=0`;if(shortsVisible&&!modalPlaying){if(frame.src!==src)frame.src=src}else if(frame.src!=='about:blank')frame.src='about:blank'})}
+const shortsObserver=new IntersectionObserver(entries=>{shortsVisible=entries.some(entry=>entry.isIntersecting);syncShortsPreviews()},{threshold:.12});
+shortsObserver.observe($('#work'));
 const L=[[-1.95,-8,150],[-1,-4,75],[0,0,0],[1,4,75],[1.95,8,150]];
 $('#fan').innerHTML=SITE.showcase.map((p,i)=>`<button class="vid fc" data-open="s${i}" aria-label="تشغيل ${esc(p.title)}" style="--x:${L[i][0]};--r:${L[i][1]}deg;--t:${L[i][2]}px;z-index:${i===2?6:5-Math.abs(i-2)}"><div class="thumb" style="background:${bg(p)}">${p.thumb?`<img src="${esc(p.thumb)}" alt="معاينة ${esc(p.title)}">`:''}</div>${play}</button>`).join('');
 $('#tools').innerHTML=SITE.tools.map(t=>`<li>${esc(t)}</li>`).join('');
@@ -206,14 +211,14 @@ $('#yr').textContent=new Date().getFullYear();
 
 /* modal */
 const modal=$('#modal'),player=$('#player');let last=null;
-function open(k,el){const p=k[0]==='s'?SITE.showcase[+k.slice(1)]:SITE.projects[k];last=el;
+function open(k,el){const p=k[0]==='s'?SITE.showcase[+k.slice(1)]:SITE.projects[k];last=el;modalPlaying=true;syncShortsPreviews();
   const youtubeId=p.video?youtubeVideoId(p.video):null;
   player.style.background=p.thumb?`#000 url("${esc(p.thumb)}") center/cover no-repeat`:'#000';
   player.innerHTML=p.video?(youtubeId?`<iframe src="https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0&playsinline=1" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`:`<video src="${esc(p.video)}" poster="${esc(p.thumb||'')}" controls autoplay playsinline preload="metadata"></video>`):`<div class="ph" style="aspect-ratio:9/16;background:${bg(p)}">أضف رابط YouTube أو رابط ملف MP4<br>في خانة video لهذا المشروع</div>`;
   $('#mT').textContent=p.title;$('#mC').textContent=p.category;
   modal.classList.add('open');document.body.style.overflow='hidden';$('#close').focus()}
 function youtubeVideoId(value){try{const u=new URL(value);if(u.hostname==='youtu.be')return u.pathname.slice(1).split('/')[0];if(['youtube.com','www.youtube.com','m.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com'].includes(u.hostname)){if(u.pathname==='/watch')return u.searchParams.get('v');const m=u.pathname.match(/^\/(?:embed|shorts)\/([^/?]+)/);return m?.[1]||null}}catch{}return null}
-function shut(){modal.classList.remove('open');document.body.style.overflow='';const v=player.querySelector('video');if(v)v.pause();setTimeout(()=>player.innerHTML='',400);last&&last.focus()}
+function shut(){modal.classList.remove('open');document.body.style.overflow='';const v=player.querySelector('video');if(v)v.pause();modalPlaying=false;setTimeout(()=>player.innerHTML='',400);last&&last.focus();syncShortsPreviews()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(b.dataset.open,b);else if(e.target===modal)shut()});
 $('#close').onclick=shut;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))shut()});
