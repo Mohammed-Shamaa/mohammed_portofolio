@@ -57,11 +57,11 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;height:6
 .follow svg{width:18px;height:18px;display:block;color:var(--mute)}
 .follow a:hover svg{color:var(--ink)}
 .fan{position:absolute;inset:0}
-.vid.fc{--w:clamp(150px,22vw,280px);aspect-ratio:9/16;position:absolute;left:50%;top:calc(88px + var(--t));width:var(--w);margin-left:calc(var(--w)/-2);border-radius:20px;translate:0 0;transform:translateX(calc(var(--x)*var(--w)*1.02)) rotate(var(--r));transition:translate .5s cubic-bezier(.2,.8,.2,1)}
+.vid.fc{--w:clamp(150px,22vw,280px);aspect-ratio:9/16;position:absolute;left:50%;top:calc(88px + var(--t));width:var(--w);margin-left:calc(var(--w)/-2);border-radius:20px;translate:0 0;transform:translateX(calc(var(--x)*var(--w)*.78)) rotate(var(--r));transition:translate .5s cubic-bezier(.2,.8,.2,1)}
 .vid.fc:hover{translate:0 -14px}
 .vid.fc .play{left:50%;top:50%;margin:-22px 0 0 -22px;width:44px;height:44px}
 .vid.fc .play svg{width:13px;height:13px}
-@media(max-width:560px){.showcase{height:clamp(420px,125vw,560px)}.vid.fc{--w:clamp(150px,39vw,210px);top:calc(62px + var(--t));transform:translateX(calc(var(--x)*var(--w)*.9)) rotate(var(--r))}}
+@media(max-width:560px){.showcase{height:clamp(420px,125vw,560px)}.vid.fc{--w:clamp(150px,39vw,210px);top:calc(62px + var(--t));transform:translateX(calc(var(--x)*var(--w)*.7)) rotate(var(--r))}}
 /* work */
 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -173,7 +173,7 @@ const SITE = {
   tools: ["Adobe Premiere Pro", "Adobe After Effects", "Adobe Photoshop"],
   showcase: [  // the 5 fanned cards in the hero (the middle one is the main card)
     { title: "مقطع 1", category: "Shorts", thumb: "images/video-2-poster.jpeg", video: "https://youtu.be/366M3qLVFyE?si=c6xW0vHHbWxVOhAS", hue: 250 },
-    { title: "مقطع 2", category: "Shorts", thumb: "", video: "", hue: 215 },
+    { title: "مقطع 2", category: "Shorts", thumb: "images/video-4-poster.jpeg", video: "https://youtube.com/shorts/Tc-z8r-M7ug?feature=share", hue: 215 },
     { title: "مقطع 3", category: "Shorts", thumb: "images/video-1-poster.jpeg", video: "https://youtu.be/ATSd-_BbyFg?si=OQXxJTBzK8fb6PNQ", hue: 20 },
     { title: "مقطع 4", category: "Shorts", thumb: "", video: "", hue: 170 },
     { title: "مقطع 5", category: "Shorts", thumb: "images/video-3-poster.jpeg", video: "https://youtu.be/vizr_JzyKAc?si=KakDSHLd1bcHmnII", hue: 320 }
