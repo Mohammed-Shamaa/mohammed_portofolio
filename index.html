@@ -58,7 +58,12 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;height:6
 .follow svg{width:18px;height:18px;display:block;color:var(--mute)}
 .follow a:hover svg{color:var(--ink)}
 .fan{position:absolute;inset:0}
-.vid.fc{--w:clamp(150px,22vw,280px);aspect-ratio:9/16;position:absolute;left:50%;top:calc(88px + var(--t));width:var(--w);margin-left:calc(var(--w)/-2);border-radius:20px;translate:0 0;transform:translateX(calc(var(--x)*var(--w)*.78)) rotate(var(--r));transition:translate .5s cubic-bezier(.2,.8,.2,1)}
+@property --card-sweep-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes card-border-sweep{to{--card-sweep-angle:360deg}}
+.vid.fc{--w:clamp(150px,22vw,280px);aspect-ratio:9/16;position:absolute;left:50%;top:calc(88px + var(--t));width:var(--w);margin-left:calc(var(--w)/-2);border-radius:20px;border-color:rgba(245,248,255,.38);box-shadow:0 0 7px rgba(245,248,255,.12),inset 0 0 2px rgba(255,255,255,.2);translate:0 0;transform:translateX(calc(var(--x)*var(--w)*.78)) rotate(var(--r));transition:translate .5s cubic-bezier(.2,.8,.2,1),border-color .45s ease,box-shadow .45s ease}
+.vid.fc::before{content:"";position:absolute;inset:0;z-index:1;padding:1px;border-radius:inherit;background:conic-gradient(from var(--card-sweep-angle),transparent 0deg 315deg,rgba(245,248,255,.18) 333deg,rgba(255,255,255,.95) 350deg,transparent 360deg);opacity:.32;pointer-events:none;animation:card-border-sweep 8s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.vid.fc:hover,.vid.fc:focus-visible{border-color:rgba(255,255,255,.9);box-shadow:0 0 12px rgba(255,255,255,.3),0 0 24px rgba(235,243,255,.16),inset 0 0 5px rgba(255,255,255,.38)}
+.vid.fc:hover::before,.vid.fc:focus-visible::before{opacity:.82}
 .vid.fc:hover{translate:0 -14px}
 .vid.fc .play{left:50%;top:50%;margin:-22px 0 0 -22px;width:44px;height:44px}
 .vid.fc .play svg{width:13px;height:13px}
