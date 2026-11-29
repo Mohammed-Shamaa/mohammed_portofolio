@@ -43,24 +43,25 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;height:6
 .filetag i{width:8px;height:8px;border-radius:50%;background:var(--ink);opacity:.8}
 /* video tile (shared) */
 .vid{position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:block;width:100%;padding:0;color:inherit;text-align:start;font:inherit}
-.player iframe{width:100%;height:100%;min-height:min(70vh,700px);border:0;background:#000}
+.player iframe{display:block;width:100%;height:100%;border:0;background:#000}
 .vid .thumb{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.vid .thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .vid:hover .thumb,.vid:focus-visible .thumb{transform:scale(1.06)}
 .vid::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.05) 55%)}
 .vid:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .play{position:absolute;z-index:2;width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.35);backdrop-filter:blur(8px);display:grid;place-items:center;transition:transform .4s,background .4s}
 .play svg{width:18px;height:18px;margin-left:3px;fill:#fff}
 .vid:hover .play{transform:scale(1.1);background:rgba(255,255,255,.18)}
-.showcase{position:relative;max-width:1100px;margin:80px auto 0;border:1px solid var(--line);border-radius:28px;background:radial-gradient(ellipse at 50% 0,#17171a,#060607 72%);overflow:hidden;height:min(78vw,760px);min-height:520px}
+.showcase{position:relative;max-width:1100px;margin:80px auto 0;border:1px solid var(--line);border-radius:28px;background:radial-gradient(ellipse at 50% 0,#17171a,#060607 72%);overflow:hidden;height:clamp(400px,58vw,640px)}
 .follow{display:flex;gap:12px;justify-content:center;align-items:center;padding-top:26px;font-size:15px}
 .follow svg{width:18px;height:18px;display:block;color:var(--mute)}
 .follow a:hover svg{color:var(--ink)}
 .fan{position:absolute;inset:0}
-.vid.fc{--w:clamp(210px,32vw,420px);aspect-ratio:9/16;position:absolute;left:50%;top:50%;width:var(--w);margin-left:calc(var(--w)/-2);margin-top:calc(var(--w)*-8/16);border-radius:20px;translate:0 0;transform:translateX(calc(var(--x)*var(--w)*.72)) rotate(var(--r));transition:translate .5s cubic-bezier(.2,.8,.2,1)}
+.vid.fc{--w:clamp(150px,22vw,280px);aspect-ratio:9/16;position:absolute;left:50%;top:calc(88px + var(--t));width:var(--w);margin-left:calc(var(--w)/-2);border-radius:20px;translate:0 0;transform:translateX(calc(var(--x)*var(--w)*1.02)) rotate(var(--r));transition:translate .5s cubic-bezier(.2,.8,.2,1)}
 .vid.fc:hover{translate:0 -14px}
 .vid.fc .play{left:50%;top:50%;margin:-22px 0 0 -22px;width:44px;height:44px}
 .vid.fc .play svg{width:13px;height:13px}
-@media(max-width:560px){.showcase{height:560px;min-height:0}.vid.fc{--w:clamp(205px,58vw,290px);transform:translateX(calc(var(--x)*var(--w)*.78)) rotate(var(--r))}}
+@media(max-width:560px){.showcase{height:clamp(420px,125vw,560px)}.vid.fc{--w:clamp(150px,39vw,210px);top:calc(62px + var(--t));transform:translateX(calc(var(--x)*var(--w)*.9)) rotate(var(--r))}}
 /* work */
 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -107,7 +108,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 /* modal */
 .modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.94);display:grid;place-items:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .4s}
 .modal.open{opacity:1;pointer-events:auto}
-.modal .box{height:min(86vh,820px);max-width:100%;transform:scale(.94);transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:14px;align-items:center}
+.modal .box{height:min(86vh,900px);width:min(calc(86vh * 9 / 16),calc(100vw - 48px));max-width:100%;transform:scale(.94);transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:14px;align-items:center}
 .modal.open .box{transform:none}
 .player{flex:1;min-height:0;border-radius:20px;border:1px solid var(--line);overflow:hidden;background:#0b0b0c;display:grid;place-items:center;position:relative}
 .player video,.player .ph{height:100%;width:auto;max-width:100%;display:block}
@@ -196,7 +197,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 
 $('#grid').innerHTML=SITE.projects.map((p,i)=>`<div class="card fade" style="transition-delay:${(i%4)*80}ms"><button class="vid" data-open="${i}" aria-label="تشغيل ${esc(p.title)}"><div class="thumb" style="background:${bg(p)}"></div>${play}<div class="meta"><b>${esc(p.title)}</b><span>${esc(p.category)}</span></div></button></div>`).join('');
 const L=[[-1.95,-8,150],[-1,-4,75],[0,0,0],[1,4,75],[1.95,8,150]];
-$('#fan').innerHTML=SITE.showcase.map((p,i)=>`<button class="vid fc" data-open="s${i}" aria-label="تشغيل ${esc(p.title)}" style="--x:${L[i][0]};--r:${L[i][1]}deg;--t:${L[i][2]}px;z-index:${5-Math.abs(i-2)}"><div class="thumb" style="background:${bg(p)}"></div>${play}</button>`).join('');
+$('#fan').innerHTML=SITE.showcase.map((p,i)=>`<button class="vid fc" data-open="s${i}" aria-label="تشغيل ${esc(p.title)}" style="--x:${L[i][0]};--r:${L[i][1]}deg;--t:${L[i][2]}px;z-index:${i===2?6:5-Math.abs(i-2)}"><div class="thumb" style="background:${bg(p)}">${p.thumb?`<img src="${esc(p.thumb)}" alt="معاينة ${esc(p.title)}">`:''}</div>${play}</button>`).join('');
 $('#tools').innerHTML=SITE.tools.map(t=>`<li>${esc(t)}</li>`).join('');
 
 $('#igNav').href=$('#igLink').href=$('#igShow').href=SITE.instagram;
@@ -207,7 +208,8 @@ $('#yr').textContent=new Date().getFullYear();
 const modal=$('#modal'),player=$('#player');let last=null;
 function open(k,el){const p=k[0]==='s'?SITE.showcase[+k.slice(1)]:SITE.projects[k];last=el;
   const youtubeId=p.video?youtubeVideoId(p.video):null;
-  player.innerHTML=p.video?(youtubeId?`<iframe src="https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`:`<video src="${esc(p.video)}" poster="${esc(p.thumb||'')}" controls autoplay playsinline preload="metadata"></video>`):`<div class="ph" style="aspect-ratio:9/16;background:${bg(p)}">أضف رابط YouTube أو رابط ملف MP4<br>في خانة video لهذا المشروع</div>`;
+  player.style.background=p.thumb?`#000 url("${esc(p.thumb)}") center/cover no-repeat`:'#000';
+  player.innerHTML=p.video?(youtubeId?`<iframe src="https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&mute=1&modestbranding=1&playsinline=1" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`:`<video src="${esc(p.video)}" poster="${esc(p.thumb||'')}" controls autoplay playsinline preload="metadata"></video>`):`<div class="ph" style="aspect-ratio:9/16;background:${bg(p)}">أضف رابط YouTube أو رابط ملف MP4<br>في خانة video لهذا المشروع</div>`;
   $('#mT').textContent=p.title;$('#mC').textContent=p.category;
   modal.classList.add('open');document.body.style.overflow='hidden';$('#close').focus()}
 function youtubeVideoId(value){try{const u=new URL(value);if(u.hostname==='youtu.be')return u.pathname.slice(1).split('/')[0];if(['youtube.com','www.youtube.com','m.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com'].includes(u.hostname)){if(u.pathname==='/watch')return u.searchParams.get('v');const m=u.pathname.match(/^\/(?:embed|shorts)\/([^/?]+)/);return m?.[1]||null}}catch{}return null}
