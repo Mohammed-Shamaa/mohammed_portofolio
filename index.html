@@ -257,19 +257,11 @@ const modal=$('#modal'),player=$('#player');let last=null;
 function open(k,el){const p=k[0]==='s'?SITE.showcase[+k.slice(1)]:SITE.projects[k];last=el;
   const youtubeId=p.video?youtubeVideoId(p.video):null;
   player.style.background=p.thumb?`#000 url("${esc(p.thumb)}") center/cover no-repeat`:'#000';
-  const request=++modalRequest;
-  player.innerHTML=youtubeId?'<div id="modal-youtube-player"></div>':'<div class="ph">تعذر تحميل الفيديو.</div>';
+  player.innerHTML=youtubeId?`<iframe src="https://www.youtube.com/embed/${youtubeId}?autoplay=1&controls=1&playsinline=1&rel=0" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:`<div class="ph">تعذر تحميل الفيديو.</div>`;
   $('#mT').textContent=p.title;$('#mC').textContent=p.category;
-  modal.classList.add('open');document.body.style.overflow='hidden';$('#close').focus();
-  if(youtubeId)loadYouTubeAPI().then(YT=>{
-    if(request!==modalRequest||!modal.classList.contains('open'))return;
-    modalVideoPlayer=new YT.Player('modal-youtube-player',{width:'100%',height:'100%',videoId,
-      playerVars:{autoplay:1,controls:1,playsinline:1,rel:0,enablejsapi:1},
-      events:{onReady:event=>{if(request!==modalRequest)return;event.target.unMute();event.target.setVolume(100);event.target.loadVideoById({videoId,startSeconds:0})},onError:()=>{if(request===modalRequest)player.innerHTML=`<div class="ph">تعذر تشغيل الفيديو. <a href="https://www.youtube.com/watch?v=${youtubeId}" target="_blank" rel="noopener">شاهده على YouTube</a></div>`}}
-    });
-  }).catch(()=>{if(request===modalRequest)player.innerHTML=`<div class="ph">تعذر تحميل مشغّل YouTube. <a href="https://www.youtube.com/watch?v=${youtubeId}" target="_blank" rel="noopener">شاهده على YouTube</a></div>`})}
+  modal.classList.add('open');document.body.style.overflow='hidden';$('#close').focus()}
 function youtubeVideoId(value){try{const u=new URL(value);if(u.hostname==='youtu.be')return u.pathname.slice(1).split('/')[0];if(['youtube.com','www.youtube.com','m.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com'].includes(u.hostname)){if(u.pathname==='/watch')return u.searchParams.get('v');const m=u.pathname.match(/^\/(?:embed|shorts)\/([^/?]+)/);return m?.[1]||null}}catch{}return null}
-function shut(){modal.classList.remove('open');document.body.style.overflow='';modalRequest++;if(modalVideoPlayer){modalVideoPlayer.destroy();modalVideoPlayer=null}player.innerHTML='';last&&last.focus()}
+function shut(){modal.classList.remove('open');document.body.style.overflow='';player.innerHTML='';last&&last.focus()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(b.dataset.open,b);else if(e.target===modal)shut()});
 $('#close').onclick=shut;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))shut()});
