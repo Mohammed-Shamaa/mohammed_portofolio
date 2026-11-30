@@ -61,7 +61,11 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;height:6
 @property --card-ring-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes card-ring-travel{to{--card-ring-angle:360deg}}
 .vid.fc{--w:clamp(150px,22vw,280px);aspect-ratio:9/16;position:absolute;left:50%;top:calc(88px + var(--t));width:var(--w);margin-left:calc(var(--w)/-2);border-radius:20px;border-color:rgba(93,90,85,.65);box-shadow:0 2px 10px rgba(0,0,0,.55),0 0 8px rgba(52,50,47,.42),-6px -7px 20px rgba(119,75,177,.12),inset 0 0 2px rgba(207,198,182,.08);translate:0 0;transform:translateX(calc(var(--x)*var(--w)*.78)) rotate(var(--r));transition:translate .5s cubic-bezier(.2,.8,.2,1),border-color .45s ease,box-shadow .45s ease,filter .4s ease}
-.vid.fc::before{content:"";position:absolute;inset:0;z-index:3;padding:2px;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:conic-gradient(from var(--card-ring-angle),transparent 0 55%,rgba(167,139,250,.4) 78%,#a78bfa 97%,#fff 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;filter:drop-shadow(0 0 5px #a78bfa);animation:card-ring-travel 2.4s linear infinite paused}
+.vid.fc::before{content:"";position:absolute;inset:-4px;z-index:3;padding:2px;border-radius:24px;pointer-events:none;opacity:0;transition:opacity .35s;background:conic-gradient(from var(--card-ring-angle),transparent 0 55%,rgba(167,139,250,.4) 78%,#a78bfa 97%,#fff 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;filter:drop-shadow(0 0 5px #a78bfa);animation:card-ring-travel 2.4s linear infinite paused}
+.vid.fc{overflow:visible}
+.vid.fc>.thumb,.vid.fc::after{border-radius:inherit}
+.vid.fc>.thumb{overflow:hidden}
+.vid.fc:hover .thumb,.vid.fc:focus-visible .thumb{transform:none}
 .vid.fc:hover,.vid.fc:focus-visible{border-color:rgba(167,139,250,.35);box-shadow:0 0 30px rgba(139,92,246,.35)}
 .vid.fc:hover::before,.vid.fc:focus-visible::before{opacity:1;animation-play-state:running}
 .vid.fc.ring-reset::before{animation:none}
