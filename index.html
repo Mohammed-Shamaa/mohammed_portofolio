@@ -218,7 +218,7 @@ function loadYouTubeAPI(){
   });
   return youtubeApiPromise;
 }
-const previewPlayers=new Map();let previewsInitialized=false,shortsNearViewport=false,modalRequest=0,modalVideoPlayer=null;
+const previewPlayers=new Map();let previewsInitialized=false,shortsNearViewport=false;
 function initShortsPreviews(){
   if(previewsInitialized)return;
   previewsInitialized=true;
