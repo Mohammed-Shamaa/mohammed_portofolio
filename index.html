@@ -44,7 +44,7 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;height:6
 .filetag i{width:8px;height:8px;border-radius:50%;background:var(--ink);opacity:.8}
 /* video tile (shared) */
 .vid{position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:block;width:100%;padding:0;color:inherit;text-align:start;font:inherit}
-.player iframe{display:block;width:100%;height:100%;border:0;background:#000}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;min-height:0;border:0;background:#000}
 .vid .thumb{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .vid .thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .vid:hover .thumb,.vid:focus-visible .thumb{transform:scale(1.06)}
@@ -124,11 +124,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 /* modal */
 .modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.94);display:grid;place-items:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .4s}
 .modal.open{opacity:1;pointer-events:auto}
-.modal .box{height:min(94vh,1200px);width:min(calc(94vh * 9 / 16),calc(100vw - 48px));max-width:100%;transform:scale(.94);transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:14px;align-items:center}
+.modal .box{--ph:min(82vh,900px,calc(100vh - 110px));max-width:100%;height:auto;transform:scale(.94);transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:14px;align-items:center}
+@supports(height:100dvh){.modal .box{--ph:min(82dvh,900px,calc(100dvh - 110px))}}
 .modal.open .box{transform:none}
-.player{flex:1;min-height:0;border-radius:20px;border:1px solid var(--line);overflow:hidden;background:#0b0b0c;display:grid;place-items:center;position:relative}
-.player video,.player .ph{height:100%;width:auto;max-width:100%;display:block}
-.player .ph{display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute);font-size:14px}
+.player{width:min(calc(var(--ph) * 9 / 16),calc(100vw - 48px));max-width:100%;height:auto;aspect-ratio:9/16;flex:0 0 auto;border-radius:20px;border:1px solid var(--line);overflow:hidden;background:#0b0b0c;display:grid;place-items:center;position:relative}
+.player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.player .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute);font-size:14px}
 .cap{text-align:center}.cap b{font-weight:400;font-size:18px}.cap div{color:var(--mute);font-size:13px}
 .x{position:absolute;inset-inline-end:20px;top:calc(20px + env(safe-area-inset-top,0px));width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#111;color:#fff;font-size:20px;cursor:pointer}
 @media(max-width:960px){.grid,.stats{grid-template-columns:repeat(2,1fr)}.feat,.about{grid-template-columns:1fr;gap:40px}section{padding:84px 0}.about .portrait{max-width:380px}}
@@ -265,7 +266,7 @@ const modal=$('#modal'),player=$('#player');let last=null;
 function open(k,el){const p=k[0]==='s'?SITE.showcase[+k.slice(1)]:SITE.projects[k];last=el;
   const youtubeId=p.video?youtubeVideoId(p.video):null;
   player.style.background=p.thumb?`#000 url("${esc(p.thumb)}") center/cover no-repeat`:'#000';
-  player.innerHTML=youtubeId?`<iframe src="https://www.youtube.com/embed/${youtubeId}?autoplay=1&controls=1&playsinline=1&rel=0" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:`<div class="ph">تعذر تحميل الفيديو.</div>`;
+  player.innerHTML=youtubeId?`<iframe src="https://www.youtube.com/embed/${youtubeId}?autoplay=1&controls=1&rel=0&playsinline=1&modestbranding=1" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:`<div class="ph">تعذر تحميل الفيديو.</div>`;
   $('#mT').textContent=p.title;$('#mC').textContent=p.category;
   modal.classList.add('open');document.body.style.overflow='hidden';$('#close').focus()}
 function youtubeVideoId(value){try{const u=new URL(value);if(u.hostname==='youtu.be')return u.pathname.slice(1).split('/')[0];if(['youtube.com','www.youtube.com','m.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com'].includes(u.hostname)){if(u.pathname==='/watch')return u.searchParams.get('v');const m=u.pathname.match(/^\/(?:embed|shorts)\/([^/?]+)/);return m?.[1]||null}}catch{}return null}
