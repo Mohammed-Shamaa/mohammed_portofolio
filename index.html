@@ -54,7 +54,7 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;height:6
 .play svg{width:18px;height:18px;margin-left:3px;fill:#fff}
 .vid:hover .play{transform:scale(1.1);background:rgba(255,255,255,.18)}
 .showcase{position:relative;max-width:1280px;margin:80px auto 0;border:1px solid var(--line);border-radius:28px;background:radial-gradient(ellipse at 50% 0,#17171a,#060607 72%);overflow:hidden;height:clamp(400px,58vw,640px)}
-.fan{position:absolute;inset:0}
+.fan{position:absolute;inset:-24px 0 24px}
 @property --card-ring-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes card-ring-travel{to{--card-ring-angle:360deg}}
 .vid.fc{--w:clamp(150px,22vw,280px);aspect-ratio:9/16;position:absolute;left:50%;top:calc(88px + var(--t));width:var(--w);margin-left:calc(var(--w)/-2);border-radius:20px;border-color:rgba(93,90,85,.65);box-shadow:0 2px 10px rgba(0,0,0,.55),0 0 8px rgba(52,50,47,.42),-6px -7px 20px rgba(119,75,177,.12),inset 0 0 2px rgba(207,198,182,.08);translate:0 0;transform:translateX(calc(var(--x)*var(--w)*.78)) rotate(var(--r));transition:translate .5s cubic-bezier(.2,.8,.2,1),border-color .45s ease,box-shadow .45s ease,filter .4s ease}
