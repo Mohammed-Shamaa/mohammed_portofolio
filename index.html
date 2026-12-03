@@ -22,7 +22,7 @@ h1{font-size:clamp(40px,7vw,88px)}
 h2{font-size:clamp(36px,5.5vw,68px)}
 h1 .serif,h2 .serif{font-size:1.08em}
 p.lead{color:var(--mute);max-width:520px;font-size:clamp(16px,1.6vw,19px)}
-.badge{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:6px 16px;font-size:13px;letter-spacing:0;color:var(--mute);margin-bottom:16px}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:6px 16px;font-size:13px;letter-spacing:0;color:var(--mute);margin-bottom:12px}
 /* nav */
 nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
 nav.on{background:rgba(0,0,0,.72);backdrop-filter:blur(14px);border-color:var(--line)}
@@ -32,7 +32,7 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;height:6
 .links a:hover{color:var(--ink)}
 .links svg{width:18px;height:18px;display:block}
 /* hero */
-.hero{padding-top:96px;text-align:center;overflow:hidden}
+.hero{padding-top:56px;text-align:center;overflow:hidden}
 .hero::before{content:"";position:absolute;left:50%;top:0;width:900px;height:600px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(255,255,255,.1),transparent 65%);pointer-events:none}
 .stage{position:relative;max-width:1000px;margin:90px auto 0}
 .filetag{position:absolute;inset-inline-start:24px;top:-34px;display:flex;align-items:center;gap:8px;background:#141415;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;padding:8px 12px;font-size:12px;letter-spacing:0;color:var(--mute)}
@@ -48,7 +48,7 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;height:6
 .play{position:absolute;z-index:2;width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.35);backdrop-filter:blur(8px);display:grid;place-items:center;transition:transform .4s,background .4s}
 .play svg{width:18px;height:18px;margin-left:3px;fill:#fff}
 .vid:hover .play{transform:scale(1.1);background:rgba(255,255,255,.18)}
-.showcase{--w:clamp(150px,22vw,280px);--top:38px;position:relative;max-width:1280px;margin:20px auto 0;border:1px solid var(--line);border-radius:28px;background:radial-gradient(ellipse at 50% 0,#17171a,#060607 72%);overflow:hidden;height:calc(var(--top) + var(--w) * 16 / 9 + 56px)}
+.showcase{--w:clamp(150px,22vw,280px);--top:38px;position:relative;max-width:1280px;margin:12px auto 0;border:1px solid var(--line);border-radius:28px;background:radial-gradient(ellipse at 50% 0,#17171a,#060607 72%);overflow:hidden;height:calc(var(--top) + var(--w) * 16 / 9 + 56px)}
 .fan{position:absolute;inset:0}
 @property --card-ring-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes card-ring-travel{to{--card-ring-angle:360deg}}
