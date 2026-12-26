@@ -104,11 +104,11 @@ dt{color:var(--mute)}dd{margin:0;text-align:end}
 .tools{list-style:none;margin:40px 0 0;padding:0;display:flex;gap:10px;flex-wrap:wrap}
 .tools li{border:1px solid var(--line);border-radius:99px;padding:8px 18px;font-size:14px;color:#cfcfd2}
 /* contact */
-.contact{text-align:center;padding-bottom:80px}
+.contact{position:relative;text-align:center;padding-top:28px}
 .contact::before{content:"";position:absolute;left:50%;bottom:0;width:900px;height:420px;transform:translateX(-50%);background:radial-gradient(ellipse at bottom,rgba(255,255,255,.1),transparent 70%);pointer-events:none}
 .btn{display:inline-block;background:var(--ink);color:#000;border-radius:99px;padding:16px 36px;font-weight:400;transition:transform .3s,box-shadow .3s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(255,255,255,.2)}
-.alt{margin-top:36px;display:flex;gap:32px;justify-content:center;flex-wrap:wrap;color:var(--mute);font-size:15px}
+.alt{margin-top:20px;display:flex;gap:32px;justify-content:center;flex-wrap:wrap;color:var(--mute);font-size:15px}
 .alt a:hover{color:var(--ink)}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:13px;position:relative}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -151,14 +151,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="grid" id="grid"></div>
 </div></section>
 
-<section id="apps" style="padding:90px 0"><div class="wrap" style="text-align:center">
+<section id="apps" style="padding:60px 0"><div class="wrap" style="text-align:center">
   <h2 style="font-size:clamp(30px,4.2vw,52px)">البرامج <span class="serif">المستخدمة</span></h2>
   <ul class="tools" id="tools" style="justify-content:center"></ul>
-</div></section>
-
-<section id="contact" class="contact"><div class="wrap">
-  <a class="btn" id="mailBtn" href="#">اضغط للتواصل</a>
-  <div class="alt"><a id="igLink" href="#">إنستغرام</a><a id="mailLink" href="#"></a></div>
+  <div id="contact" class="contact">
+    <a class="btn" id="contactBtn" href="https://wa.me/970595978124">اضغط للتواصل</a>
+    <div class="alt"><a id="igLink" href="#">إنستغرام</a></div>
+  </div>
 </div></section>
 </main>
 <footer><div class="wrap"><span>© <span id="yr"></span> محمد</span><span>مونتاج فيديو وموشن</span></div></footer>
@@ -171,7 +170,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
    thumb: path/URL to an image (leave "" to show a placeholder gradient)
    video: YouTube URL (including unlisted videos) or path/URL to an .mp4  */
 const SITE = {
-  email: "hello@example.com",           // placeholder, replace
   instagram: "https://www.instagram.com/mo7amd.editing/",
   tools: ["Adobe Premiere Pro", "Adobe After Effects", "Adobe Photoshop"],
   showcase: [  // the 5 fanned cards in the hero (the middle one is the main card)
@@ -247,7 +245,6 @@ document.querySelectorAll('#fan .fc').forEach(card=>{let resetTimer;card.addEven
 $('#tools').innerHTML=SITE.tools.map(t=>`<li>${esc(t)}</li>`).join('');
 
 $('#igNav').href=$('#igLink').href=SITE.instagram;
-$('#mailBtn').href='https://wa.me/970595978124';$('#mailLink').href='mailto:'+SITE.email;$('#mailLink').textContent=SITE.email;
 $('#yr').textContent=new Date().getFullYear();
 
 /* modal */
